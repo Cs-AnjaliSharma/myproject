@@ -1,115 +1,339 @@
 <?php
+
 include 'db.php';
+include 'config.php';
+
+$login_url =
+$client->createAuthUrl();
 
 if(isset($_POST['submit']))
 {
-    $name = $_POST['name'];
-    $email = $_POST['email'];
 
-    $sql = "INSERT INTO students(name, email)
-            VALUES('$name', '$email')";
+$name=
+$_POST['name'];
 
-    $result = mysqli_query($conn, $sql);
+$email=
+$_POST['email'];
 
-    if($result)
-    {
-        echo "<p style='color:green;'>
-                Data Inserted Successfully
-              </p>";
-    }
-    else
-    {
-        echo "<p style='color:red;'>
-                Data Not Inserted
-              </p>";
-    }
+$password=
+$_POST['password'];
+
+$sql=
+"INSERT INTO students
+(
+name,
+email,
+password
+)
+
+VALUES(
+
+'$name',
+
+'$email',
+
+'$password'
+
+)";
+
+$result=
+mysqli_query(
+$conn,
+$sql
+);
+
 }
+
 ?>
 
 <!DOCTYPE html>
+
 <html>
+
 <head>
-    <title>Student Form</title>
 
-    <style>
+<title>Student CRUD</title>
 
-        table{
-            border-collapse: collapse;
-            width: 60%;
-            margin-top: 20px;
-        }
+<style>
 
-        table, th, td{
-            border:1px solid black;
-            padding:10px;
-        }
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial;
+}
 
-    </style>
+body{
+
+background:#f4f7fb;
+
+padding:40px;
+
+}
+
+.container{
+
+max-width:1100px;
+
+margin:auto;
+
+}
+
+.card{
+
+background:white;
+
+padding:30px;
+
+border-radius:15px;
+
+box-shadow:
+0 5px 20px
+rgba(0,0,0,.08);
+
+margin-bottom:30px;
+
+}
+
+h1{
+
+color:#222;
+
+margin-bottom:20px;
+
+}
+
+input{
+
+width:100%;
+
+padding:12px;
+
+border:1px solid #ddd;
+
+border-radius:8px;
+
+margin-bottom:15px;
+
+}
+
+.btn{
+
+background:#2563eb;
+
+color:white;
+
+padding:12px 20px;
+
+border:none;
+
+border-radius:8px;
+
+cursor:pointer;
+
+}
+
+.google{
+
+display:inline-block;
+
+background:#ea4335;
+
+color:white;
+
+padding:12px 20px;
+
+border-radius:8px;
+
+text-decoration:none;
+
+margin-bottom:20px;
+
+}
+
+table{
+
+width:100%;
+
+border-collapse:collapse;
+
+}
+
+th{
+
+background:#2563eb;
+
+color:white;
+
+}
+
+td,th{
+
+padding:12px;
+
+border:1px solid #ddd;
+
+}
+
+.edit{
+
+color:#2563eb;
+
+text-decoration:none;
+
+}
+
+.delete{
+
+color:red;
+
+text-decoration:none;
+
+}
+
+</style>
 
 </head>
+
 <body>
 
-<h2>Student Registration Form</h2>
+<div class="container">
+
+<div class="card">
+
+<h1>
+
+Student Registration
+
+</h1>
+
+<a
+class="google"
+href="<?= $login_url ?>"
+>
+
+Login with Google
+
+</a>
 
 <form method="POST">
 
-    <label>Name:</label><br>
-    <input type="text" name="name" required><br><br>
+<input
+type="text"
+name="name"
+placeholder="👤 Enter Name"
+required
+>
 
-    <label>Email:</label><br>
-    <input type="email" name="email" required><br><br>
+<input
+type="email"
+name="email"
+placeholder="📧 Enter Email"
+required
+>
 
-    <button type="submit" name="submit">
-        Save Data
-    </button>
+<input
+type="password"
+name="password"
+placeholder="🔒 Enter Password"
+required
+>
+
+<button
+class="btn"
+name="submit"
+>
+
+Save Data
+
+</button>
 
 </form>
 
-<hr>
+</div>
 
-<h2>Student Records</h2>
+<div class="card">
+
+<h1>
+
+Student Records
+
+</h1>
 
 <table>
 
-    <tr>
-        <th>ID</th>
-        <th>Name</th>
-        <th>Email</th>
-        <th>Action</th>
-    </tr>
-
-<?php
-
-$fetch = "SELECT * FROM students";
-
-$data = mysqli_query($conn, $fetch);
-
-while($row = mysqli_fetch_assoc($data))
-{
-?>
-
 <tr>
-    <td><?php echo $row['id']; ?></td>
-    <td><?php echo $row['name']; ?></td>
-    <td><?php echo $row['email']; ?></td>
-   <td>
-    <a href="edit.php?id=<?php echo $row['id']; ?>">
-        Edit
-    </a>
 
-    |
+<th>ID</th>
 
-    <a href="delete.php?id=<?php echo $row['id']; ?>">
-        Delete
-    </a>
-</td>
+<th>Name</th>
+
+<th>Email</th>
+
+<th>Action</th>
+
 </tr>
 
 <?php
-}
+
+$fetch=
+mysqli_query(
+$conn,
+"SELECT * FROM students"
+);
+
+while(
+$row=
+mysqli_fetch_assoc(
+$fetch
+)
+)
+{
+
 ?>
+
+<tr>
+
+<td><?= $row['id'] ?></td>
+
+<td><?= $row['name'] ?></td>
+
+<td><?= $row['email'] ?></td>
+
+<td>
+
+<a
+class="edit"
+href="edit.php?id=<?=$row['id']?>"
+>
+
+Edit
+
+</a>
+
+|
+
+<a
+class="delete"
+href="delete.php?id=<?=$row['id']?>"
+>
+
+Delete
+
+</a>
+
+</td>
+
+</tr>
+
+<?php } ?>
 
 </table>
 
+</div>
+
+</div>
+
 </body>
+
 </html>
